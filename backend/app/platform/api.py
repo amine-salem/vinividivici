@@ -3,11 +3,13 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Depends, Path, Query
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field
+
+from app.platform.errors import ProblemDetail
 
 
 class Schema(BaseModel):
@@ -111,6 +113,18 @@ class Media(Schema):
     url: str = Field(description="Absolute URL.")
     width: int = Field(gt=0)
     height: int = Field(gt=0)
+
+
+# --- Error responses in OpenAPI -------------------------------------------------
+
+
+def problem_responses(*statuses: int) -> dict[int | str, dict[str, Any]]:
+    """Declares error statuses in OpenAPI with the body the API really sends.
+
+    FastAPI cannot see our error handlers, nor a `raise` inside a route: without this,
+    it documents 422 with its own default shape and leaves 404 out of the contract.
+    """
+    return {status: {"model": ProblemDetail} for status in statuses}
 
 
 # --- Route names in OpenAPI -----------------------------------------------------

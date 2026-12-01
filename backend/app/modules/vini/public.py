@@ -21,10 +21,10 @@ from app.modules.vini.schemas import (
     Video,
     VideoProvider,
 )
-from app.platform.api import Image, Lang, LangQuery, PageDep, SlugPath, pick
+from app.platform.api import Image, Lang, LangQuery, PageDep, SlugPath, pick, problem_responses
 from app.platform.errors import NotFound
 
-router = APIRouter(tags=["vini"])
+router = APIRouter(tags=["vini"], responses=problem_responses(422))
 
 EMBED_URLS: dict[VideoProvider, str] = {
     VideoProvider.YOUTUBE: "https://www.youtube-nocookie.com/embed/{}",
@@ -104,7 +104,7 @@ async def list_projects(params: PageDep, lang: LangQuery = Lang.FR) -> ProjectPa
     )
 
 
-@router.get("/projects/{slug}")
+@router.get("/projects/{slug}", responses=problem_responses(404))
 async def get_project(slug: SlugPath, lang: LangQuery = Lang.FR) -> ProjectDetail:
     for project in PROJECTS:
         if project.slug == slug and project.published:
