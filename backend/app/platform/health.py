@@ -3,6 +3,7 @@ from fastapi import APIRouter, Request
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from app.platform.api import problem_responses
 from app.platform.errors import ServiceUnavailable
 
 router = APIRouter(tags=["health"])
@@ -15,7 +16,7 @@ async def live() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@router.get("/health/ready")
+@router.get("/health/ready", responses=problem_responses(503))
 async def ready(request: Request) -> dict[str, str]:
     """The API can serve traffic: the database answers."""
     engine: AsyncEngine = request.app.state.engine

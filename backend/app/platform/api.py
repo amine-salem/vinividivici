@@ -3,11 +3,13 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Depends, Path, Query
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field
+
+from app.platform.errors import ProblemDetail
 
 
 class Schema(BaseModel):
@@ -30,6 +32,7 @@ class Lang(StrEnum):
 
 LangQuery = Annotated[Lang, Query(description="Language of the returned texts.")]
 
+
 def pick(lang: Lang, fr: str, ar: str) -> str:
     """The text in the requested language."""
     return fr if lang is Lang.FR else ar
@@ -38,7 +41,11 @@ def pick(lang: Lang, fr: str, ar: str) -> str:
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 SlugPath = Annotated[
     str,
-    Path(pattern=SLUG_PATTERN, max_length=100, description="URL-friendly name, e.g. sac-camera-urbain."),
+    Path(
+        pattern=SLUG_PATTERN,
+        max_length=100,
+        description="URL-friendly name, e.g. sac-camera-urbain.",
+    ),
 ]
 
 
@@ -106,6 +113,18 @@ class Media(Schema):
     url: str = Field(description="Absolute URL.")
     width: int = Field(gt=0)
     height: int = Field(gt=0)
+
+
+# --- Error responses in OpenAPI -------------------------------------------------
+
+
+def problem_responses(*statuses: int) -> dict[int | str, dict[str, Any]]:
+    """Declares error statuses in OpenAPI with the body the API really sends.
+
+    FastAPI cannot see our error handlers, nor a `raise` inside a route: without this,
+    it documents 422 with its own default shape and leaves 404 out of the contract.
+    """
+    return {status: {"model": ProblemDetail} for status in statuses}
 
 
 # --- Route names in OpenAPI -----------------------------------------------------

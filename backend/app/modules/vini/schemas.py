@@ -26,7 +26,9 @@ class VideoProvider(StrEnum):
 class Video(Schema):
     provider: VideoProvider
     video_id: str
-    embed_url: str = Field(description="Ready to use as <iframe src>. YouTube uses youtube-nocookie.com.")
+    embed_url: str = Field(
+        description="Ready to use as <iframe src>. YouTube uses youtube-nocookie.com."
+    )
 
 
 class ProjectSummary(Schema):

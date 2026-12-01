@@ -1,4 +1,7 @@
-"""Writes the API contract to contract/openapi.json. Run from backend/: python -m app.export_openapi"""
+"""Writes the API contract to contract/openapi.json.
+
+Run from backend/: python -m app.export_openapi
+"""
 
 import json
 from pathlib import Path

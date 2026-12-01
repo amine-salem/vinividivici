@@ -17,7 +17,9 @@ class DemoImage:
 
 
 def demo_image(width: int = 1200, height: int = 675) -> DemoImage:
-    return DemoImage(url=f"https://placehold.co/{width}x{height}.webp?text=DEMO", width=width, height=height)
+    return DemoImage(
+        url=f"https://placehold.co/{width}x{height}.webp?text=DEMO", width=width, height=height
+    )
 
 
 @dataclass(frozen=True)
@@ -48,10 +50,20 @@ class DemoProject:
 
 
 SERVICES: tuple[DemoService, ...] = (
-    DemoService("production-video", "Production vidéo (DÉMO)", "إنتاج الفيديو (تجريبي)", position=1),
+    DemoService(
+        "production-video", "Production vidéo (DÉMO)", "إنتاج الفيديو (تجريبي)", position=1
+    ),
     DemoService("photographie", "Photographie (DÉMO)", "التصوير الفوتوغرافي (تجريبي)", position=2),
-    DemoService("marketing-digital", "Marketing digital (DÉMO)", "التسويق الرقمي (تجريبي)", position=3),
-    DemoService("service-brouillon", "Service brouillon (DÉMO)", "خدمة مسودة (تجريبي)", position=4, published=False),
+    DemoService(
+        "marketing-digital", "Marketing digital (DÉMO)", "التسويق الرقمي (تجريبي)", position=3
+    ),
+    DemoService(
+        "service-brouillon",
+        "Service brouillon (DÉMO)",
+        "خدمة مسودة (تجريبي)",
+        position=4,
+        published=False,
+    ),
 )
 
 
