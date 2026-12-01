@@ -30,6 +30,7 @@ class Lang(StrEnum):
 
 LangQuery = Annotated[Lang, Query(description="Language of the returned texts.")]
 
+
 def pick(lang: Lang, fr: str, ar: str) -> str:
     """The text in the requested language."""
     return fr if lang is Lang.FR else ar
@@ -38,7 +39,11 @@ def pick(lang: Lang, fr: str, ar: str) -> str:
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 SlugPath = Annotated[
     str,
-    Path(pattern=SLUG_PATTERN, max_length=100, description="URL-friendly name, e.g. sac-camera-urbain."),
+    Path(
+        pattern=SLUG_PATTERN,
+        max_length=100,
+        description="URL-friendly name, e.g. sac-camera-urbain.",
+    ),
 ]
 
 

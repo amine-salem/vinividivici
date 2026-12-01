@@ -100,6 +100,8 @@ def test_operation_id_is_the_function_name() -> None:
 
 def test_operation_ids_are_unique() -> None:
     schema = create_app(Settings(_env_file=None)).openapi()
-    ids = [operation["operationId"] for path in schema["paths"].values() for operation in path.values()]
+    ids = [
+        operation["operationId"] for path in schema["paths"].values() for operation in path.values()
+    ]
 
     assert len(ids) == len(set(ids))

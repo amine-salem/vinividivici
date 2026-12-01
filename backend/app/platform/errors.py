@@ -87,6 +87,7 @@ class Forbidden(AppError):
     code = "forbidden"
     default_detail = "You are not allowed to do this."
 
+
 class ServiceUnavailable(AppError):
     status_code = 503
     code = "service_unavailable"
@@ -164,7 +165,7 @@ async def _handle_http_error(request: Request, exc: Exception) -> JSONResponse:
 
 async def _handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
     logger.exception("unhandled_error")
-    return _problem(request, 500, "internal_error", AppError.default_detail)    
+    return _problem(request, 500, "internal_error", AppError.default_detail)
 
 
 def register_error_handlers(app: FastAPI) -> None:

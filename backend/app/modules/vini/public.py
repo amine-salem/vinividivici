@@ -2,8 +2,16 @@
 
 from fastapi import APIRouter
 
-from app.modules.vini.demo import PROJECTS, SERVICES, DemoImage, DemoProject, DemoService, DemoVideo
-from app.modules.vini.demo import DEMO_TEXT_AR, DEMO_TEXT_FR
+from app.modules.vini.demo import (
+    DEMO_TEXT_AR,
+    DEMO_TEXT_FR,
+    PROJECTS,
+    SERVICES,
+    DemoImage,
+    DemoProject,
+    DemoService,
+    DemoVideo,
+)
 from app.modules.vini.schemas import (
     ProjectDetail,
     ProjectPage,
@@ -64,7 +72,10 @@ def _project_detail(project: DemoProject, lang: Lang) -> ProjectDetail:
         **summary.model_dump(),
         description=pick(lang, DEMO_TEXT_FR, DEMO_TEXT_AR),
         video=_video(project.video) if project.video else None,
-        photos=[_image(photo, alt=f"{summary.title} — {n}") for n, photo in enumerate(project.photos, start=1)],
+        photos=[
+            _image(photo, alt=f"{summary.title} — {n}")
+            for n, photo in enumerate(project.photos, start=1)
+        ],
     )
 
 

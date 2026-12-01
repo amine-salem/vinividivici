@@ -13,7 +13,11 @@ def client() -> TestClient:
 def test_services_are_published_only_in_display_order(client: TestClient) -> None:
     body = client.get("/api/v1/services").json()
 
-    assert [s["slug"] for s in body["items"]] == ["production-video", "photographie", "marketing-digital"]
+    assert [s["slug"] for s in body["items"]] == [
+        "production-video",
+        "photographie",
+        "marketing-digital",
+    ]
 
 
 def test_services_in_arabic(client: TestClient) -> None:
