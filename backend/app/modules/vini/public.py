@@ -81,7 +81,9 @@ def _project_detail(project: DemoProject, lang: Lang) -> ProjectDetail:
 
 def _published_projects() -> list[DemoProject]:
     published = [p for p in PROJECTS if p.published]
-    return sorted(published, key=lambda p: p.published_at, reverse=True)
+    # Newest first. Two projects with the same date are ordered by slug, so the order is a
+    # rule, not an accident: Sprint 1's query must say ORDER BY published_at DESC, slug DESC.
+    return sorted(published, key=lambda p: (p.published_at, p.slug), reverse=True)
 
 
 # --- routes -------------------------------------------------------------------------
