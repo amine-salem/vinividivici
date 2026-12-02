@@ -1,7 +1,12 @@
+from datetime import datetime
+
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from app.main import create_app
+from app.modules.vini.schemas import ProjectSummary
+from app.platform.api import Image
 from app.platform.config import Settings
 
 
@@ -83,3 +88,21 @@ def test_unknown_project_is_not_found(client: TestClient) -> None:
 
 def test_badly_formed_slug_is_refused(client: TestClient) -> None:
     assert client.get("/api/v1/projects/Projet_Demo").status_code == 422
+
+
+def test_projects_with_the_same_date_are_ordered_by_slug(client: TestClient) -> None:
+    """projet-demo-2 and projet-demo-3 share a date: the slug decides, on every request."""
+    slugs = [p["slug"] for p in client.get("/api/v1/projects").json()["items"]]
+
+    assert slugs.index("projet-demo-3") == slugs.index("projet-demo-2") - 1
+
+
+def test_a_date_without_time_zone_is_refused() -> None:
+    with pytest.raises(ValidationError, match="timezone"):
+        ProjectSummary(
+            slug="projet",
+            title="Projet",
+            summary="Résumé",
+            thumbnail=Image(url="https://example.com/a.webp", width=1, height=1, alt="a"),
+            published_at=datetime(2026, 10, 20, 9, 0),
+        )

@@ -83,7 +83,7 @@ def _project(number: int, day: int, video: DemoVideo | None, published: bool = T
 PROJECTS: tuple[DemoProject, ...] = (
     _project(1, day=1, video=DemoVideo(VideoProvider.YOUTUBE, "DEMOvideo01")),
     _project(2, day=5, video=DemoVideo(VideoProvider.VIMEO, "100000002")),
-    _project(3, day=9, video=None),
+    _project(3, day=5, video=None),
     _project(4, day=14, video=DemoVideo(VideoProvider.YOUTUBE, "DEMOvideo04")),
     _project(5, day=20, video=None),
     _project(6, day=25, video=None, published=False),

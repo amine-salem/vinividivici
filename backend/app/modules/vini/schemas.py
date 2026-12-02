@@ -1,9 +1,8 @@
 """Public shapes of the VINI studio: services and portfolio projects."""
 
-from datetime import datetime
 from enum import StrEnum
 
-from pydantic import Field
+from pydantic import AwareDatetime, Field
 
 from app.platform.api import Image, ItemList, Page, Schema
 
@@ -38,7 +37,7 @@ class ProjectSummary(Schema):
     title: str
     summary: str
     thumbnail: Image
-    published_at: datetime
+    published_at: AwareDatetime
 
 
 class ProjectPage(Page[ProjectSummary]):
